@@ -136,6 +136,18 @@ public abstract class UBOre extends Block implements UBSubBlock {
     return baseOre.getItemDropped(baseOreState, rand, fortune);
   }
 
+  protected ItemStack getSilkTouchDrop(IBlockState State) {
+    Item item = Item.getItemFromBlock(baseOre);
+    int i = 0;
+
+    if (item.getHasSubtypes())
+    {
+      i = this.getMetaFromState(baseOreState);
+    }
+
+    return new ItemStack(item, 1, i);
+  }
+
   @Override
   public void onPlayerDestroy(World world, BlockPos pos, IBlockState state) {
     baseOre.onPlayerDestroy(world, pos, baseOreState);
